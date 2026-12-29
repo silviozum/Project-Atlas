@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="192" height="192" role="img" aria-labelledby="title">
+  <title id="title">Project Atlas — Rotas</title>
+  <rect width="96" height="96" rx="22" fill="#10171b"/>
+<path d="M20 48H30C50 48 42 22 62 22H73M30 48C50 48 42 74 62 74H73" fill="none" stroke="#5fd0c5" stroke-width="10"/>
+<rect x="8" y="36" width="24" height="24" rx="7" fill="#ff9b66"/>
+<circle cx="73" cy="22" r="11" fill="#5fd0c5"/>
+<circle cx="73" cy="74" r="11" fill="#8fb4ff"/></svg>

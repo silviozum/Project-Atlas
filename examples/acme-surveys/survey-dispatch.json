@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "0.2",
+  "id": "survey-dispatch",
+  "project": "acme-surveys",
+  "feature": "Disparo de pesquisa",
+  "summary": "Um usuário dispara uma pesquisa pelo painel; a API aciona funções que enviam os e-mails por um provedor externo.",
+  "components": [
+    {
+      "id": "dashboard",
+      "name": "Painel",
+      "kind": "client",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    },
+    {
+      "id": "load-balancer",
+      "name": "Load balancer",
+      "kind": "lb",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "kind": "api",
+      "capacity": {
+        "replicas": 8
+      },
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    },
+    {
+      "id": "surveys-db",
+      "name": "Banco de pesquisas",
+      "kind": "db",
+      "tech": "MongoDB",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    },
+    {
+      "id": "deliveries-db",
+      "name": "Banco de entregas",
+      "kind": "db",
+      "tech": "MySQL",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    },
+    {
+      "id": "fn-prepare",
+      "name": "Preparar disparo",
+      "kind": "function",
+      "tech": "Google Cloud Functions",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "fn-send",
+      "name": "Enviar lote",
+      "kind": "function",
+      "tech": "Google Cloud Functions",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "mandrill",
+      "name": "Mandrill",
+      "kind": "external",
+      "tech": "API HTTP",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "order": 1,
+      "from": "dashboard",
+      "to": "load-balancer",
+      "action": "Solicita o disparo",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "s2",
+      "order": 2,
+      "from": "load-balancer",
+      "to": "api",
+      "action": "Distribui entre as réplicas",
+      "mode": "sync",
+      "confidence": "confirmed",
+      "evidence": [
+        {
+          "type": "human",
+          "note": "Descrição da funcionalidade"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "order": 3,
+      "from": "api",
+      "to": "surveys-db",
+      "action": "Lê a pesquisa",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "s4",
+      "order": 4,
+      "from": "api",
+      "to": "fn-prepare",
+      "action": "Inicia o disparo",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "s5",
+      "order": 5,
+      "from": "fn-prepare",
+      "to": "deliveries-db",
+      "action": "Grava as entregas",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "s6",
+      "order": 6,
+      "from": "fn-prepare",
+      "to": "fn-send",
+      "action": "Chama uma função por lote",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "s7",
+      "order": 7,
+      "from": "fn-send",
+      "to": "mandrill",
+      "action": "Envia os e-mails",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    },
+    {
+      "id": "s8",
+      "order": 8,
+      "from": "fn-send",
+      "to": "deliveries-db",
+      "action": "Atualiza o status",
+      "mode": "sync",
+      "confidence": "assumed",
+      "evidence": []
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "queue-between-functions",
+      "title": "Fila entre preparo e envio",
+      "rationale": "Limita a carga no provedor e no MySQL e isola falhas com novas tentativas.",
+      "addComponents": [
+        {
+          "id": "send-queue",
+          "name": "Fila de envio",
+          "kind": "queue",
+          "tech": "Cloud Tasks",
+          "status": "proposed",
+          "confidence": "assumed"
+        }
+      ],
+      "removeSteps": [
+        "s6"
+      ],
+      "addSteps": [
+        {
+          "id": "s6a",
+          "order": 6,
+          "from": "fn-prepare",
+          "to": "send-queue",
+          "action": "Enfileira os lotes",
+          "mode": "async",
+          "confidence": "assumed",
+          "evidence": []
+        },
+        {
+          "id": "s6b",
+          "order": 6,
+          "from": "send-queue",
+          "to": "fn-send",
+          "action": "Entrega em ritmo limitado",
+          "mode": "async",
+          "confidence": "assumed",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "openQuestions": [
+    "Quantas funções existem e qual chama qual?",
+    "As chamadas entre as funções são síncronas?",
+    "Qual função grava no MySQL?",
+    "Qual é o limite de conexões do MySQL e o limite de requisições do Mandrill?",
+    "Existe uma chave de idempotência por entrega?"
+  ]
+}

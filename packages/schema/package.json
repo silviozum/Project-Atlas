@@ -1,0 +1,12 @@
+{
+  "name": "@project-atlas/schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "tsx --test src/*.test.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "zod": "^4.6.0" }
+}

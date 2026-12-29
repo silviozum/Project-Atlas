@@ -1,0 +1,13 @@
+{
+  "name": "@project-atlas/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "publish-design": "tsx src/publish.ts",
+    "test": "tsx --test src/*.test.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "@project-atlas/schema": "workspace:*" }
+}

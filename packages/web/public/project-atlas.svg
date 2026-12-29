@@ -1,0 +1,21 @@
+<svg id="animated" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 96" width="848" height="192" role="img" aria-labelledby="title">
+  <title id="title">Project Atlas</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      :target g circle { transform-box: fill-box; transform-origin: center; animation: pulse 4s infinite; }
+      :target g circle + circle { animation-delay: .55s; }
+      @keyframes pulse {
+        0%, 32%, 100% { transform: scale(1); }
+        16% { transform: scale(1.22); fill: #e6edf0; }
+      }
+    }
+  </style>
+  <rect width="96" height="96" rx="22" fill="#10171b"/>
+  <path d="M18 76 45 20Q48 14 51 20L78 76" fill="none" stroke="#ff9b66" stroke-width="12" stroke-linecap="round"/>
+  <path d="M31 56H65" stroke="#5fd0c5" stroke-width="9"/>
+  <g fill="#5fd0c5" stroke="#10171b" stroke-width="4">
+    <circle cx="28" cy="56" r="11"/>
+    <circle cx="68" cy="56" r="11"/>
+  </g>
+  <text x="118" y="65" font-family="Avenir Next, Helvetica, Arial, sans-serif" font-size="50" letter-spacing="-1.5" fill="#e6edf0">Project <tspan font-weight="700" fill="#ff9b66">Atlas</tspan></text>
+</svg>

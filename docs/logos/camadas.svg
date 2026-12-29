@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="192" height="192" role="img" aria-labelledby="title">
+  <title id="title">Project Atlas — Camadas</title>
+  <rect width="96" height="96" rx="22" fill="#10171b"/>
+<path fill="#8fb4ff" d="M12 66 23 60 48 72 73 60 84 66 48 84Z"/>
+<path fill="#5fd0c5" d="M12 48 23 42 48 54 73 42 84 48 48 66Z"/>
+<path fill="#ff9b66" fill-rule="evenodd" d="M12 30 48 12 84 30 48 48Z M36 30 48 36 60 30 48 24Z"/></svg>
